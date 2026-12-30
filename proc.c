@@ -839,3 +839,36 @@ struct cgroup *proc_get_cgroup(void)
      cg = proc->cgroup;
   return cg;
 }
+
+int
+cps()
+{
+struct proc *p;
+
+sti();
+
+acquire(&ptable.lock);
+cprintf("name \t pid \t state \n");
+for(p = ptable.proc; p < &ptable.proc[NPROC]; p++){
+   if ( p->state == SLEEPING )
+     cprintf("%s \t %d  \t SLEEPING \n ", p->name, p->ns_pid );
+   else if ( p->state == RUNNING )
+     cprintf("%s \t %d  \t RUNNING \n ", p->name, p->ns_pid );
+}
+
+release(&ptable.lock);
+
+return 33;
+}  
+
+int
+byby()
+{
+  cprintf("byby!\n");
+
+  outw(0x604, 0x2000);   
+  outw(0xB004, 0x2000);  
+
+  cprintf("byby: power off failed\n");
+  return -1;
+}  

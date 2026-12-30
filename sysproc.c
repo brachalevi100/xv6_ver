@@ -253,3 +253,15 @@ int
 sys_kmemtest(void) {
   return kmemtest();
 }
+
+int
+sys_cps ( void )
+{
+  return cps();
+}  
+
+int
+sys_byby ( void )
+{
+  return byby();
+}  
